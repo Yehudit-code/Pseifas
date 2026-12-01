@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { io } from "next/cache";
 
 import { logout } from "@/features/auth/actions";
 import { createClient } from "@/lib/supabase/server";
@@ -39,6 +40,7 @@ export default function HomePage() {
 }
 
 async function SignedInEmail() {
+  await io();
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const email = data?.claims?.email;

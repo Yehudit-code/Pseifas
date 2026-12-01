@@ -24,7 +24,7 @@ export function AuthCard({
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>{children}</CardContent>
-      <CardFooter className="justify-center text-sm text-muted-foreground">
+      <CardFooter className="justify-center gap-1 text-sm text-muted-foreground">
         {footer}
       </CardFooter>
     </Card>
