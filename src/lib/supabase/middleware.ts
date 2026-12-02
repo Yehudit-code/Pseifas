@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { getSupabaseKey, getSupabaseUrl } from "@/lib/supabase/env";
+import type { Database } from "@/types/database.types";
 
 const PUBLIC_PATHS = ["/login", "/register", "/auth/callback"];
 
@@ -49,7 +50,7 @@ export async function updateSession(request: NextRequest) {
   const pendingCookies: PendingCookie[] = [];
   const pendingHeaders: Record<string, string> = {};
 
-  const supabase = createServerClient(getSupabaseUrl(), getSupabaseKey(), {
+  const supabase = createServerClient<Database>(getSupabaseUrl(), getSupabaseKey(), {
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -90,7 +91,7 @@ export async function updateSession(request: NextRequest) {
 
   if (isAuthenticated && isAuthPage(pathname)) {
     const url = request.nextUrl.clone();
-    url.pathname = "/";
+    url.pathname = "/dashboard";
     url.search = "";
     return applySession(NextResponse.redirect(url), pendingCookies, pendingHeaders);
   }

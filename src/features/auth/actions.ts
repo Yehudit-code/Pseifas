@@ -31,7 +31,7 @@ export async function login(
     return { error: mapAuthError(error) };
   }
 
-  redirect("/");
+  redirect("/dashboard");
 }
 
 export async function register(
@@ -67,7 +67,7 @@ export async function register(
     return { message: VERIFICATION_MESSAGE };
   }
 
-  redirect("/");
+  redirect("/dashboard");
 }
 
 export async function logout() {
@@ -102,6 +102,10 @@ function validateCredentials(email: string, password: string) {
 function mapAuthError(error: AuthError) {
   const code = error.code ?? "";
   const message = error.message.toLowerCase();
+
+  if (message.includes("fetch failed") || error.status === 0) {
+    return "לא הצלחנו להתחבר לשרת. נסה שוב בעוד רגע.";
+  }
 
   if (
     code === "invalid_credentials" ||
