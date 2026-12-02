@@ -1,3 +1,5 @@
+import type { CandidateListItem } from "@/features/candidates/types";
+import type { TaskItem } from "@/features/tasks/types";
 import type {
   CandidateGender,
   ProposalStatus,
@@ -22,6 +24,15 @@ export type CandidateOption = {
   full_name: string;
   gender: CandidateGender;
   birth_year: number;
+};
+
+export type ProposalDetail = {
+  id: string;
+  status: ProposalStatus;
+  groom: CandidateListItem | null;
+  bride: CandidateListItem | null;
+  tasks: TaskItem[];
+  tasksError: string | null;
 };
 
 export type ActionState = {

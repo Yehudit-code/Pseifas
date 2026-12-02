@@ -102,6 +102,44 @@ export type Database = {
           },
         ];
       };
+      tasks: {
+        Row: {
+          id: string;
+          user_id: string;
+          proposal_id: string;
+          title: string;
+          is_completed: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          proposal_id: string;
+          title: string;
+          is_completed?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          proposal_id?: string;
+          title?: string;
+          is_completed?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tasks_proposal_id_fkey";
+            columns: ["proposal_id"];
+            isOneToOne: false;
+            referencedRelation: "proposals";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -126,5 +164,6 @@ export type Database = {
 
 export type CandidateRow = Database["public"]["Tables"]["candidates"]["Row"];
 export type ProposalRow = Database["public"]["Tables"]["proposals"]["Row"];
+export type TaskRow = Database["public"]["Tables"]["tasks"]["Row"];
 export type CandidateGender = Database["public"]["Enums"]["candidate_gender"];
 export type ProposalStatus = Database["public"]["Enums"]["proposal_status"];

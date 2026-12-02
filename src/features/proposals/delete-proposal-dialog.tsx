@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useActionState } from "react";
+import { useRouter } from "next/navigation";
 import { Trash2Icon } from "lucide-react";
 
 import { deleteProposal } from "@/features/proposals/actions";
@@ -24,18 +25,28 @@ export function DeleteProposalDialog({
   id,
   groomName,
   brideName,
+  redirectTo,
+  appearance = "icon",
 }: {
   id: string;
   groomName: string;
   brideName: string;
+  redirectTo?: string;
+  appearance?: "icon" | "button";
 }) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [state, formAction, pending] = useActionState<
     ActionState | null,
     FormData
   >(deleteProposal, null);
 
-  useActionToast(state, () => setOpen(false));
+  useActionToast(state, () => {
+    setOpen(false);
+    if (redirectTo) {
+      router.push(redirectTo);
+    }
+  });
 
   return (
     <AlertDialog
@@ -48,15 +59,20 @@ export function DeleteProposalDialog({
     >
       <AlertDialogTrigger
         render={
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            aria-label="מחיקת הצעה"
-          />
+          appearance === "button" ? (
+            <Button type="button" variant="destructive" className="h-9" />
+          ) : (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-label="מחיקת הצעה"
+            />
+          )
         }
       >
         <Trash2Icon />
+        {appearance === "button" ? "מחיקת הצעה" : null}
       </AlertDialogTrigger>
       <AlertDialogContent>
         <form action={formAction}>

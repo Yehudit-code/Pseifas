@@ -119,6 +119,7 @@ export async function updateProposalStage(
   }
 
   revalidatePath("/dashboard");
+  revalidatePath("/proposals/" + proposalId);
   return { message: "השלב עודכן" };
 }
 

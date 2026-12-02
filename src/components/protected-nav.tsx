@@ -30,7 +30,9 @@ export function ProtectedNav({ email }: { email: string }) {
         >
           {LINKS.map((link) => {
             const active =
-              pathname === link.href || pathname.startsWith(`${link.href}/`);
+              pathname === link.href ||
+              pathname.startsWith(`${link.href}/`) ||
+              (link.href === "/dashboard" && pathname.startsWith("/proposals"));
             return (
               <Link
                 key={link.href}
